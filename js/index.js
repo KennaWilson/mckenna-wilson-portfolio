@@ -154,6 +154,24 @@ const showPreview = () => {
 
 };
 
+// ✅ Register FIRST
+gsap.registerPlugin(ScrollTrigger);
+
+// Then use it
+gsap.to(".gallery-section", {
+  opacity: 1,
+  y: 0,
+  duration: 1,
+  ease: "power2.out",
+  scrollTrigger: {
+    trigger: ".gallery-section",
+    start: "top 80%",
+    end: "top 40%",
+    scrub: false,
+    toggleActions: "play none none none"
+  }
+});
+
 // toggle effect click event
 toggleButton.addEventListener('click', () => toggleEffect());
 

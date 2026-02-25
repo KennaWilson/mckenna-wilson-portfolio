@@ -1,608 +1,691 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>McKenna Wilson | Portfolio</title>
-		<meta name="description" content="Some inspiration for clip-path animations where a fullscreen image moves into a row/grid of smaller images, morphing its shape along the way. " />
-		<meta name="keywords" content="clip-path, animation, morph, shape, gsap, grid, rounded" />
-		<meta name="author" content="Codrops" />
-		<link rel="shortcut icon" href="favicon.ico">
-		<link rel="stylesheet" href="https://use.typekit.net/lui6fbi.css">
-		<link rel="stylesheet" type="text/css" href="css/base.css" />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Anton|Buenard:400,700">
-		<script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
-		<link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
-		<link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting-cells.css" />
-		<link rel="stylesheet" type="text/css" href="new-css/style.css" />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600&display=swap">
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&display=swap" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-		<link rel="stylesheet" href="https://use.typekit.net/ytn8osp.css">
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-		<link rel="stylesheet" type="text/css" href="gallery-css/base.css" />
-		<style>
-			/* Sticky Notes */
-			.zoom-gallery-section {
-				position: relative;
-			}
-			.sticky-notes {
-				position: absolute;
-				top: 40px;
-				right: 80px;
-				margin: 0;
-				text-align: center;
-				font-family: 'Englebert', Arial, sans-serif;
-				z-index: 5;
-			}
-			.zoom-gallery-note {
-				display: flex;
-				justify-content: flex-start;
-				align-items: flex-start;
-				padding: 20px;
-			}
-			.note-wrap {
-				width: 235px;
-				min-height: 235px;
-				padding: 35px;
-				margin: 0 22px 44px 22px;
-				position: relative;
-				font-size: 24px;
-				vertical-align: top;
-				display: inline-block;
-				color: #4b453c;
-				background: #F7E999;
-				line-height: 34px;
-				text-align: center;
-				box-shadow: 0 4px 5px rgba(0, 0, 0, 0.2);
-				font-family: "Gloock", serif;
-			}
-			.note-wrap::before {
-				display: block;
-				content: "";
-				background: rgba(227, 200, 114, 0.40);
-				width: 130px;
-				height: 28px;
-				box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
-				border-radius: 6px/18px 0;
-				position: absolute;
-				top: -13px;
-				left: 50px;
-				transform: rotate(-2deg);
-			}
-			.note-wrap a {
-				color: #6b824f;
-				text-decoration: none;
-				font-size: 20px;
-				transition: all 0.4s ease;
-			}
-			.note-wrap a:hover {
-				color: #D83A25;
-			}
-			.note-yellow {
-				background: #F7E999;
-				transform: rotate(2deg);
-			}
-			.note-blue {
-				background: #b9dcf4;
-				transform: rotate(-2deg);
-			}
-			.note-pink {
-				background: #FFBDA3;
-				transform: rotate(1deg);
-			}
-			.note-peach {
-				background: #FFDACC;
-				transform: rotate(1deg);
-			}
-			.note-green {
-				background: #CAF4B9;
-				transform: rotate(-1deg);
-			}
-			/* Sticky note to the left of first zoom image */
-			.media-note-left {
-				position: absolute;
-				top: 50px;
-				left: -160px;
-				width: 180px;
-				min-height: 180px;
-				padding: 25px;
-				font-size: 20px;
-			}
 
-			/* Expanding panels layout: text under images */
-			.expanding-panels-section {
-				padding: 0.5rem 0 0;
-				margin-top: -4rem;
-			}
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>McKenna Wilson | Portfolio</title>
+	<meta name="description"
+		content="Some inspiration for clip-path animations where a fullscreen image moves into a row/grid of smaller images, morphing its shape along the way. " />
+	<meta name="keywords" content="clip-path, animation, morph, shape, gsap, grid, rounded" />
+	<meta name="author" content="Codrops" />
+	<link rel="shortcut icon" href="favicon.ico">
+	<link rel="stylesheet" href="https://use.typekit.net/lui6fbi.css">
+	<link rel="stylesheet" type="text/css" href="css/base.css" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Anton|Buenard:400,700">
+	<script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
+	<link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
+	<link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting-cells.css" />
+	<link rel="stylesheet" type="text/css" href="new-css/style.css" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600&display=swap">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+		rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&display=swap"
+		rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@300;400;600;700;800&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="https://use.typekit.net/ytn8osp.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+	<link rel="stylesheet" type="text/css" href="gallery-css/base.css" />
+	<style>
+		/* Sticky Notes */
+		.zoom-gallery-section {
+			position: relative;
+		}
 
-			/* Case Studies list section */
+		.sticky-notes {
+			position: absolute;
+			top: 40px;
+			right: 80px;
+			margin: 0;
+			text-align: center;
+			font-family: 'Englebert', Arial, sans-serif;
+			z-index: 5;
+		}
+
+		.zoom-gallery-note {
+			display: flex;
+			justify-content: flex-start;
+			align-items: flex-start;
+			padding: 20px;
+		}
+
+		.note-wrap {
+			width: 235px;
+			min-height: 235px;
+			padding: 35px;
+			margin: 0 22px 44px 22px;
+			position: relative;
+			font-size: 24px;
+			vertical-align: top;
+			display: inline-block;
+			color: #4b453c;
+			background: #F7E999;
+			line-height: 34px;
+			text-align: center;
+			box-shadow: 0 4px 5px rgba(0, 0, 0, 0.2);
+			font-family: "Gloock", serif;
+		}
+
+		.note-wrap::before {
+			display: block;
+			content: "";
+			background: rgba(227, 200, 114, 0.40);
+			width: 130px;
+			height: 28px;
+			box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+			border-radius: 6px/18px 0;
+			position: absolute;
+			top: -13px;
+			left: 50px;
+			transform: rotate(-2deg);
+		}
+
+		.note-wrap a {
+			color: #6b824f;
+			text-decoration: none;
+			font-size: 20px;
+			transition: all 0.4s ease;
+		}
+
+		.note-wrap a:hover {
+			color: #D83A25;
+		}
+
+		.note-yellow {
+			background: #F7E999;
+			transform: rotate(2deg);
+		}
+
+		.note-blue {
+			background: #b9dcf4;
+			transform: rotate(-2deg);
+		}
+
+		.note-pink {
+			background: #FFBDA3;
+			transform: rotate(1deg);
+		}
+
+		.note-peach {
+			background: #FFDACC;
+			transform: rotate(1deg);
+		}
+
+		.note-green {
+			background: #CAF4B9;
+			transform: rotate(-1deg);
+		}
+
+		/* Sticky note to the left of first zoom image */
+		.media-note-left {
+			position: absolute;
+			top: 50px;
+			left: -160px;
+			width: 180px;
+			min-height: 180px;
+			padding: 25px;
+			font-size: 20px;
+		}
+
+		/* Expanding panels layout: text under images */
+		.expanding-panels-section {
+			padding: 0.5rem 0 0;
+			margin-top: -4rem;
+		}
+
+		/* Case Studies list section */
+		.case-studies-list {
+			padding: 0 6vw 1.5rem;
+			margin-top: -4rem;
+		}
+
+		.case-studies-list__title {
+			font-family: "Gloock", serif;
+			font-weight: 400;
+			font-size: 100px;
+			margin: 0 0 1.5rem;
+			text-align: center;
+			color: #0d1015;
+		}
+
+		.case-studies-list__items {
+			display: flex;
+			flex-direction: column;
+			gap: 1rem;
+		}
+
+		.case-card {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1.25rem;
+			padding: 1.1rem 1.4rem;
+			border-radius: 18px;
+			background: rgba(255, 255, 255, 0.8);
+			backdrop-filter: blur(12px);
+			box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+			opacity: 0;
+			transform: translateY(20px);
+			transition: opacity 0.6s ease, transform 0.6s ease;
+		}
+
+		.case-card.is-visible {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		.case-card__meta {
+			display: flex;
+			flex-direction: column;
+			gap: 0.25rem;
+		}
+
+		.case-card__label {
+			font-size: 0.7rem;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+			color: #70757f;
+		}
+
+		.case-card__title {
+			font-size: 1rem;
+			font-weight: 600;
+			color: #111321;
+		}
+
+		.case-card__tagline {
+			font-size: 0.85rem;
+			color: #4b4f5c;
+		}
+
+		.case-card__meta small {
+			font-size: 0.75rem;
+			color: #9a9fb1;
+		}
+
+		.case-card__cta {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.45rem;
+			padding: 0.5rem 0.9rem;
+			border-radius: 999px;
+			border: 1px solid rgba(0, 0, 0, 0.08);
+			background: #111321;
+			color: #fff;
+			font-size: 0.78rem;
+			text-decoration: none;
+			white-space: nowrap;
+		}
+
+		.case-card__cta span:last-child {
+			font-size: 0.8rem;
+		}
+
+		@media (max-width: 768px) {
 			.case-studies-list {
-				padding: 0 6vw 1.5rem;
-				margin-top: -4rem;
+				padding-inline: 1.5rem;
 			}
-			.case-studies-list__title {
-				font-family: "Gloock", serif;
-				font-weight: 400;
-				font-size: 100px;
-				margin: 0 0 1.5rem;
-				text-align: center;
-				color: #0d1015;
-			}
-			.case-studies-list__items {
-				display: flex;
-				flex-direction: column;
-				gap: 1rem;
-			}
+
 			.case-card {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				gap: 1.25rem;
-				padding: 1.1rem 1.4rem;
-				border-radius: 18px;
-				background: rgba(255, 255, 255, 0.8);
-				backdrop-filter: blur(12px);
-				box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
-				opacity: 0;
-				transform: translateY(20px);
-				transition: opacity 0.6s ease, transform 0.6s ease;
-			}
-			.case-card.is-visible {
-				opacity: 1;
-				transform: translateY(0);
-			}
-			.case-card__meta {
-				display: flex;
+				align-items: flex-start;
 				flex-direction: column;
-				gap: 0.25rem;
 			}
-			.case-card__label {
-				font-size: 0.7rem;
-				letter-spacing: 0.16em;
-				text-transform: uppercase;
-				color: #70757f;
-			}
-			.case-card__title {
-				font-size: 1rem;
-				font-weight: 600;
-				color: #111321;
-			}
-			.case-card__tagline {
-				font-size: 0.85rem;
-				color: #4b4f5c;
-			}
-			.case-card__meta small {
-				font-size: 0.75rem;
-				color: #9a9fb1;
-			}
+
 			.case-card__cta {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.45rem;
-				padding: 0.5rem 0.9rem;
-				border-radius: 999px;
-				border: 1px solid rgba(0, 0, 0, 0.08);
-				background: #111321;
-				color: #fff;
-				font-size: 0.78rem;
-				text-decoration: none;
-				white-space: nowrap;
+				align-self: flex-start;
 			}
-			.case-card__cta span:last-child {
-				font-size: 0.8rem;
-			}
-			@media (max-width: 768px) {
-				.case-studies-list {
-					padding-inline: 1.5rem;
-				}
-				.case-card {
-					align-items: flex-start;
-					flex-direction: column;
-				}
-				.case-card__cta {
-					align-self: flex-start;
-				}
-			}
-			.expanding-panels__description {
-				max-width: 52rem;
-				margin: 2rem auto 0;
-				text-align: center;
-			}
+		}
 
-			/* Case Studies heading */
-			h2.case-studies-heading {
-				font-family: "Gloock", serif;
-				font-weight: 400;
-				line-height: 1.1;
-				font-size: clamp(2.8rem, 2rem + 4vw, 6.25rem);
-				text-align: center;
-				margin: 0 0 2.5rem;
-				color: #ffffff;
-				text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-			}
+		.expanding-panels__description {
+			max-width: 52rem;
+			margin: 2rem auto 0;
+			text-align: center;
+		}
 
-			.gallery-section {
-				background: url(hero-img/noise.png), radial-gradient(circle, #e3efed 0%, #8ca9af 100%);
-				background-size: 150px, 100% 100%;
-				border: none !important;
-				border-top: none !important;
-				border-bottom: none !important;
-				outline: none !important;
-				margin: 0 !important;
-				padding: 0 !important;
-				box-shadow: none !important;
-			}
-			.gallery-section .grid-wrap {
-				border: none !important;
-				border-top: none !important;
-				border-bottom: none !important;
-				margin-top: 0 !important;
-				padding-top: 6rem !important;
-			}
-			.gallery-section::before,
-			.gallery-section::after {
-				display: none !important;
-				content: none !important;
-			}
-			/* Remove any line from the section above */
-			.carousel-section + .gallery-section {
-				border-top: none !important;
-				margin-top: 0 !important;
-			}
-		</style>
-		<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-		<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-		<script>document.documentElement.className="js";var supportsCssVars=function(){var e,t=document.createElement("style");return t.innerHTML="root: { --tmp-var: bold; }",document.head.appendChild(t),e=!!(window.CSS&&window.CSS.supports&&window.CSS.supports("font-weight","var(--tmp-var)")),t.parentNode.removeChild(t),e};supportsCssVars()||alert("Please view this demo in a modern browser that supports CSS Variables.");</script>
-		<script src="//tympanus.net/codrops/adpacks/analytics.js"></script>
-	</head>
-	<body class="demo-3 loading">
-		<!-- Cursor Trail -->
-		<div class="cursor">
-			<div class="circle" style="--diameter:14px"></div>
-			<div class="circle" style="--diameter:13px"></div>
-			<div class="circle" style="--diameter:12px"></div>
-			<div class="circle" style="--diameter:11px"></div>
-			<div class="circle" style="--diameter:10px"></div>
-			<div class="circle" style="--diameter:9px"></div>
-			<div class="circle" style="--diameter:8px"></div>
-			<div class="circle" style="--diameter:7px"></div>
-			<div class="circle" style="--diameter:6px"></div>
-			<div class="circle" style="--diameter:5px"></div>
-			<div class="circle" style="--diameter:4px"></div>
-			<div class="circle" style="--diameter:3px"></div>
-			<div class="circle" style="--diameter:2px"></div>
-			<div class="circle" style="--diameter:1px"></div>
-		</div>
-		
-		<div id="loader-overlay">
-			<canvas id="shader-canvas"></canvas>
-			<svg id="mainSVG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-				<g id="whole" fill="#FEFEFE" stroke="#FEFEFE" stroke-width="2">
-					<circle id="leader" cx="328" cy="300" r="13"/>
-					<circle class="follower" cx="364" cy="300" r="13"/>
-					<circle class="follower" cx="400" cy="300" r="13"/>
-					<circle class="follower" cx="436" cy="300" r="13"/>
-					<circle class="follower" cx="472" cy="300" r="13"/>
-				</g>
-			</svg>
-		</div>
-		<svg class="hidden">
-			<symbol id="icon-arrow" viewBox="0 0 24 24">
-				<title>arrow</title>
-				<polygon points="6.3,12.8 20.9,12.8 20.9,11.2 6.3,11.2 10.2,7.2 9,6 3.1,12 9,18 10.2,16.8 "/>
-			</symbol>
-			<symbol id="icon-drop" viewBox="0 0 24 24">
-				<title>drop</title>
-				<path d="M12,21c-3.6,0-6.6-3-6.6-6.6C5.4,11,10.8,4,11.4,3.2C11.6,3.1,11.8,3,12,3s0.4,0.1,0.6,0.3c0.6,0.8,6.1,7.8,6.1,11.2C18.6,18.1,15.6,21,12,21zM12,4.8c-1.8,2.4-5.2,7.4-5.2,9.6c0,2.9,2.3,5.2,5.2,5.2s5.2-2.3,5.2-5.2C17.2,12.2,13.8,7.3,12,4.8z"/><path d="M12,18.2c-0.4,0-0.7-0.3-0.7-0.7s0.3-0.7,0.7-0.7c1.3,0,2.4-1.1,2.4-2.4c0-0.4,0.3-0.7,0.7-0.7c0.4,0,0.7,0.3,0.7,0.7C15.8,16.5,14.1,18.2,12,18.2z"/>
-			</symbol>
-			<svg id="icon-github" viewBox="0 0 33 33">
-				<title>github</title>
-				<path d="M16.608.455C7.614.455.32 7.748.32 16.745c0 7.197 4.667 13.302 11.14 15.456.815.15 1.112-.353 1.112-.785 0-.386-.014-1.411-.022-2.77-4.531.984-5.487-2.184-5.487-2.184-.741-1.882-1.809-2.383-1.809-2.383-1.479-1.01.112-.99.112-.99 1.635.115 2.495 1.679 2.495 1.679 1.453 2.489 3.813 1.77 4.741 1.353.148-1.052.569-1.77 1.034-2.177-3.617-.411-7.42-1.809-7.42-8.051 0-1.778.635-3.233 1.677-4.371-.168-.412-.727-2.069.16-4.311 0 0 1.367-.438 4.479 1.67a15.602 15.602 0 0 1 4.078-.549 15.62 15.62 0 0 1 4.078.549c3.11-2.108 4.475-1.67 4.475-1.67.889 2.242.33 3.899.163 4.311C26.37 12.66 27 14.115 27 15.893c0 6.258-3.809 7.635-7.437 8.038.584.503 1.105 1.497 1.105 3.017 0 2.177-.02 3.934-.02 4.468 0 .436.294.943 1.12.784 6.468-2.159 11.131-8.26 11.131-15.455 0-8.997-7.294-16.29-16.291-16.29"></path>
-			</svg>
-			<svg id="icon-caret" viewBox="0 0 32 19">
-				<title>caret</title>
-				<path d="M31.423 3.976l-14.319 14.32a1.631 1.631 0 0 1-2.306 0L.478 3.976a1.631 1.631 0 0 1 0-2.307L1.63.516a1.631 1.631 0 0 1 2.307 0l12.013 12.013L27.964.516a1.63 1.63 0 0 1 2.306 0l1.154 1.153a1.63 1.63 0 0 1-.001 2.307z"></path>
-			</svg>
+		/* Case Studies heading */
+		h2.case-studies-heading {
+			font-family: "Gloock", serif;
+			font-weight: 400;
+			line-height: 1.1;
+			font-size: clamp(2.8rem, 2rem + 4vw, 6.25rem);
+			text-align: center;
+			margin: 0 0 2.5rem;
+			color: #ffffff;
+			text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+		}
+
+		.gallery-section {
+			background: url(hero-img/noise.png), radial-gradient(circle, #e3efed 0%, #8ca9af 100%);
+			background-size: 150px, 100% 100%;
+			border: none !important;
+			border-top: none !important;
+			border-bottom: none !important;
+			outline: none !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			box-shadow: none !important;
+		}
+
+		.gallery-section .grid-wrap {
+			border: none !important;
+			border-top: none !important;
+			border-bottom: none !important;
+			margin-top: 0 !important;
+			padding-top: 6rem !important;
+		}
+
+		.gallery-section::before,
+		.gallery-section::after {
+			display: none !important;
+			content: none !important;
+		}
+
+		/* Remove any line from the section above */
+		.carousel-section+.gallery-section {
+			border-top: none !important;
+			margin-top: 0 !important;
+		}
+	</style>
+	<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+	<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+	<script>document.documentElement.className = "js"; var supportsCssVars = function () { var e, t = document.createElement("style"); return t.innerHTML = "root: { --tmp-var: bold; }", document.head.appendChild(t), e = !!(window.CSS && window.CSS.supports && window.CSS.supports("font-weight", "var(--tmp-var)")), t.parentNode.removeChild(t), e }; supportsCssVars() || alert("Please view this demo in a modern browser that supports CSS Variables.");</script>
+	<script src="//tympanus.net/codrops/adpacks/analytics.js"></script>
+</head>
+
+<body class="demo-3 loading">
+	<!-- Cursor Trail -->
+	<div class="cursor">
+		<div class="circle" style="--diameter:14px"></div>
+		<div class="circle" style="--diameter:13px"></div>
+		<div class="circle" style="--diameter:12px"></div>
+		<div class="circle" style="--diameter:11px"></div>
+		<div class="circle" style="--diameter:10px"></div>
+		<div class="circle" style="--diameter:9px"></div>
+		<div class="circle" style="--diameter:8px"></div>
+		<div class="circle" style="--diameter:7px"></div>
+		<div class="circle" style="--diameter:6px"></div>
+		<div class="circle" style="--diameter:5px"></div>
+		<div class="circle" style="--diameter:4px"></div>
+		<div class="circle" style="--diameter:3px"></div>
+		<div class="circle" style="--diameter:2px"></div>
+		<div class="circle" style="--diameter:1px"></div>
+	</div>
+
+	<div id="loader-overlay">
+		<canvas id="shader-canvas"></canvas>
+		<svg id="mainSVG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+			<g id="whole" fill="#FEFEFE" stroke="#FEFEFE" stroke-width="2">
+				<circle id="leader" cx="328" cy="300" r="13" />
+				<circle class="follower" cx="364" cy="300" r="13" />
+				<circle class="follower" cx="400" cy="300" r="13" />
+				<circle class="follower" cx="436" cy="300" r="13" />
+				<circle class="follower" cx="472" cy="300" r="13" />
+			</g>
 		</svg>
-		<main>
-			<nav class="nav">
-				<div class="nav_top-wrapper">
-					<div class="nav_top">
-						<a href="#home" class="nav_link" data-nav="top-link">MCKENNA</a>
-						<a href="#" class="nav_menu w-inline-block" data-nav="menu-button">
-							<div class="nav_menu_line top" data-nav="menu-line"></div>
-							<div class="nav_menu_line bottom" data-nav="menu-line"></div>
-							<div class="nav_menu-text">Menu</div>
-						</a>
-						<a href="#contact" class="nav_link" data-nav="top-link">CONTACT</a>
-					</div>
-					<div class="nav_top-line"></div>
+	</div>
+	<svg class="hidden">
+		<symbol id="icon-arrow" viewBox="0 0 24 24">
+			<title>arrow</title>
+			<polygon points="6.3,12.8 20.9,12.8 20.9,11.2 6.3,11.2 10.2,7.2 9,6 3.1,12 9,18 10.2,16.8 " />
+		</symbol>
+		<symbol id="icon-drop" viewBox="0 0 24 24">
+			<title>drop</title>
+			<path
+				d="M12,21c-3.6,0-6.6-3-6.6-6.6C5.4,11,10.8,4,11.4,3.2C11.6,3.1,11.8,3,12,3s0.4,0.1,0.6,0.3c0.6,0.8,6.1,7.8,6.1,11.2C18.6,18.1,15.6,21,12,21zM12,4.8c-1.8,2.4-5.2,7.4-5.2,9.6c0,2.9,2.3,5.2,5.2,5.2s5.2-2.3,5.2-5.2C17.2,12.2,13.8,7.3,12,4.8z" />
+			<path
+				d="M12,18.2c-0.4,0-0.7-0.3-0.7-0.7s0.3-0.7,0.7-0.7c1.3,0,2.4-1.1,2.4-2.4c0-0.4,0.3-0.7,0.7-0.7c0.4,0,0.7,0.3,0.7,0.7C15.8,16.5,14.1,18.2,12,18.2z" />
+		</symbol>
+		<svg id="icon-github" viewBox="0 0 33 33">
+			<title>github</title>
+			<path
+				d="M16.608.455C7.614.455.32 7.748.32 16.745c0 7.197 4.667 13.302 11.14 15.456.815.15 1.112-.353 1.112-.785 0-.386-.014-1.411-.022-2.77-4.531.984-5.487-2.184-5.487-2.184-.741-1.882-1.809-2.383-1.809-2.383-1.479-1.01.112-.99.112-.99 1.635.115 2.495 1.679 2.495 1.679 1.453 2.489 3.813 1.77 4.741 1.353.148-1.052.569-1.77 1.034-2.177-3.617-.411-7.42-1.809-7.42-8.051 0-1.778.635-3.233 1.677-4.371-.168-.412-.727-2.069.16-4.311 0 0 1.367-.438 4.479 1.67a15.602 15.602 0 0 1 4.078-.549 15.62 15.62 0 0 1 4.078.549c3.11-2.108 4.475-1.67 4.475-1.67.889 2.242.33 3.899.163 4.311C26.37 12.66 27 14.115 27 15.893c0 6.258-3.809 7.635-7.437 8.038.584.503 1.105 1.497 1.105 3.017 0 2.177-.02 3.934-.02 4.468 0 .436.294.943 1.12.784 6.468-2.159 11.131-8.26 11.131-15.455 0-8.997-7.294-16.29-16.291-16.29">
+			</path>
+		</svg>
+		<svg id="icon-caret" viewBox="0 0 32 19">
+			<title>caret</title>
+			<path
+				d="M31.423 3.976l-14.319 14.32a1.631 1.631 0 0 1-2.306 0L.478 3.976a1.631 1.631 0 0 1 0-2.307L1.63.516a1.631 1.631 0 0 1 2.307 0l12.013 12.013L27.964.516a1.63 1.63 0 0 1 2.306 0l1.154 1.153a1.63 1.63 0 0 1-.001 2.307z">
+			</path>
+		</svg>
+	</svg>
+	<main>
+		<nav class="nav">
+			<div class="nav_top-wrapper">
+				<div class="nav_top">
+					<a href="#home" class="nav_link" data-nav="top-link">MCKENNA WILSON</a>
+					<a href="#" class="nav_menu w-inline-block" data-nav="menu-button">
+						<div class="nav_menu_line top" data-nav="menu-line"></div>
+						<div class="nav_menu_line bottom" data-nav="menu-line"></div>
+						<div class="nav_menu-text">Menu</div>
+					</a>
 				</div>
-				<div class="nav_bottom-wrapper is-hidden" data-nav="bottom-wrapper">
-					<div class="nav_bottom_link-wrapper">
-						<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="https://moussamamadou.github.io/menu-gsap/images/writer-2.jpg" loading="lazy" sizes="100vw" srcset="https://moussamamadou.github.io/menu-gsap/images/writer-2-p-500.jpg 500w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-800.jpg 800w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-1080.jpg 1080w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-1600.jpg 1600w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-2000.jpg 2000w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-2600.jpg 2600w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-3200.jpg 3200w, https://moussamamadou.github.io/menu-gsap/images/writer-2.jpg 3240w" alt="The Wanabe Writing 2" class="nav_bottom_link-img"></div>
-						<div class="nav_link-wrapper">
-							<a nav-number="01" href="#home" class="nav_link is-large" data-nav="bottom-link">HOME</a>
-						</div>
-						<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="https://moussamamadou.github.io/menu-gsap/images/writer-1.jpg" loading="lazy" sizes="100vw" srcset="https://moussamamadou.github.io/menu-gsap/images/writer-1-p-500.jpg 500w, https://moussamamadou.github.io/menu-gsap/images/writer-1-p-800.jpg 800w, https://moussamamadou.github.io/menu-gsap/images/writer-1-p-1080.jpg 1080w, https://moussamamadou.github.io/menu-gsap/images/writer-1-p-1600.jpg 1600w, https://moussamamadou.github.io/menu-gsap/images/writer-1-p-2000.jpg 2000w, https://moussamamadou.github.io/menu-gsap/images/writer-1-p-2600.jpg 2600w, https://moussamamadou.github.io/menu-gsap/images/writer-1-p-3200.jpg 3200w, https://moussamamadou.github.io/menu-gsap/images/writer-1.jpg 3344w" alt="The Wanabe Writing 1" class="nav_bottom_link-img"></div>
+				<div class="nav_top-line"></div>
+			</div>
+			<div class="nav_bottom-wrapper is-hidden" data-nav="bottom-wrapper">
+				<div class="nav_bottom_link-wrapper">
+					<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="img/logo (2).PNG"
+							loading="lazy" sizes="100vw" alt="The Wanabe Writing 2" class="nav_bottom_link-img"></div>
+					<div class="nav_link-wrapper">
+						<a nav-number="01" href="#home" class="nav_link is-large" data-nav="bottom-link">HOME</a>
 					</div>
-					<div class="nav_bottom_line" data-nav="bottom-line"></div>
-					<div class="nav_bottom_link-wrapper">
-						<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="https://moussamamadou.github.io/menu-gsap/images/cop-2.jpg" loading="lazy" sizes="100vw" srcset="https://moussamamadou.github.io/menu-gsap/images/cop-2-p-500.jpg 500w, https://moussamamadou.github.io/menu-gsap/images/cop-2-p-800.jpg 800w, https://moussamamadou.github.io/menu-gsap/images/cop-2-p-1080.jpg 1080w, https://moussamamadou.github.io/menu-gsap/images/cop-2.jpg 1449w" alt="The Bored Officer 2" class="nav_bottom_link-img"></div>
-						<div class="nav_link-wrapper">
-							<a nav-number="02" href="#about" class="nav_link is-large" data-nav="bottom-link">ABOUT</a>
-						</div>
-						<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="https://moussamamadou.github.io/menu-gsap/images/cop-1.jpg" loading="lazy" sizes="100vw" srcset="https://moussamamadou.github.io/menu-gsap/images/cop-1-p-500.jpg 500w, https://moussamamadou.github.io/menu-gsap/images/cop-1-p-800.jpg 800w, https://moussamamadou.github.io/menu-gsap/images/cop-1-p-1080.jpg 1080w, https://moussamamadou.github.io/menu-gsap/images/cop-1-p-1600.jpg 1600w, https://moussamamadou.github.io/menu-gsap/images/cop-1-p-2000.jpg 2000w, https://moussamamadou.github.io/menu-gsap/images/cop-1-p-2600.jpg 2600w, https://moussamamadou.github.io/menu-gsap/images/cop-1-p-3200.jpg 3200w, https://moussamamadou.github.io/menu-gsap/images/cop-1.jpg 3309w" alt="The Bored Officer 1" class="nav_bottom_link-img"></div>
-					</div>
-					<div class="nav_bottom_line" data-nav="bottom-line"></div>
-					<div class="nav_bottom_link-wrapper">
-						<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="https://moussamamadou.github.io/menu-gsap/images/dance-1.jpg" loading="lazy" sizes="100vw" srcset="https://moussamamadou.github.io/menu-gsap/images/dance-1-p-500.jpg 500w, https://moussamamadou.github.io/menu-gsap/images/dance-1-p-800.jpg 800w, https://moussamamadou.github.io/menu-gsap/images/dance-1-p-1080.jpg 1080w, https://moussamamadou.github.io/menu-gsap/images/dance-1-p-1600.jpg 1600w, https://moussamamadou.github.io/menu-gsap/images/dance-1-p-2000.jpg 2000w, https://moussamamadou.github.io/menu-gsap/images/dance-1-p-2600.jpg 2600w, https://moussamamadou.github.io/menu-gsap/images/dance-1.jpg 3080w" alt="The Sticky Dancers 1" class="nav_bottom_link-img"></div>
-						<div class="nav_link-wrapper">
-							<a nav-number="03" href="#portfolio" class="nav_link is-large" data-nav="bottom-link">PROJECT</a>
-						</div>
-						<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="https://moussamamadou.github.io/menu-gsap/images/dance-1.jpg" loading="lazy" sizes="100vw" srcset="https://moussamamadou.github.io/menu-gsap/images/dance-1-p-500.jpg 500w, https://moussamamadou.github.io/menu-gsap/images/dance-1-p-800.jpg 800w, https://moussamamadou.github.io/menu-gsap/images/dance-1-p-1080.jpg 1080w, https://moussamamadou.github.io/menu-gsap/images/dance-1-p-1600.jpg 1600w, https://moussamamadou.github.io/menu-gsap/images/dance-1-p-2000.jpg 2000w, https://moussamamadou.github.io/menu-gsap/images/dance-1-p-2600.jpg 2600w, https://moussamamadou.github.io/menu-gsap/images/dance-1.jpg 3080w" alt="The Sticky Dancers 1" class="nav_bottom_link-img"></div>
-					</div>
-					<div class="nav_bottom_line" data-nav="bottom-line"></div>
-					<div class="nav_bottom_link-wrapper">
-						<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="https://moussamamadou.github.io/menu-gsap/images/suits-1.jpg" loading="lazy" sizes="100vw" srcset="https://moussamamadou.github.io/menu-gsap/images/suits-1-p-500.jpg 500w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-800.jpg 800w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-1080.jpg 1080w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-1600.jpg 1600w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-2000.jpg 2000w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-2600.jpg 2600w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-3200.jpg 3200w, https://moussamamadou.github.io/menu-gsap/images/suits-1.jpg 3360w" alt="The Gang of Suits 1" class="nav_bottom_link-img"></div>
-						<div class="nav_link-wrapper">
-							<a nav-number="04" href="#" class="nav_link is-large" data-nav="bottom-link">JOURNAL</a>
-						</div>
-						<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="https://moussamamadou.github.io/menu-gsap/images/suits-1.jpg" loading="lazy" sizes="100vw" srcset="https://moussamamadou.github.io/menu-gsap/images/suits-1-p-500.jpg 500w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-800.jpg 800w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-1080.jpg 1080w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-1600.jpg 1600w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-2000.jpg 2000w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-2600.jpg 2600w, https://moussamamadou.github.io/menu-gsap/images/suits-1-p-3200.jpg 3200w, https://moussamamadou.github.io/menu-gsap/images/suits-1.jpg 3360w" alt="The Gang of Suits 1" class="nav_bottom_link-img"></div>
-					</div>
-					<div class="nav_bottom_line" data-nav="bottom-line"></div>
-					<div class="nav_bottom_link-wrapper">
-						<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="https://moussamamadou.github.io/menu-gsap/images/writer-2.jpg" loading="lazy" sizes="100vw" srcset="https://moussamamadou.github.io/menu-gsap/images/writer-2-p-500.jpg 500w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-800.jpg 800w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-1080.jpg 1080w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-1600.jpg 1600w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-2000.jpg 2000w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-2600.jpg 2600w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-3200.jpg 3200w, https://moussamamadou.github.io/menu-gsap/images/writer-2.jpg 3240w" alt="The Wanabe Writing 2" class="nav_bottom_link-img"></div>
-						<div class="nav_link-wrapper">
-							<a nav-number="05" href="#contact" class="nav_link is-large" data-nav="bottom-link">CONTACT</a>
-						</div>
-						<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="https://moussamamadou.github.io/menu-gsap/images/writer-2.jpg" loading="lazy" sizes="100vw" srcset="https://moussamamadou.github.io/menu-gsap/images/writer-2-p-500.jpg 500w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-800.jpg 800w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-1080.jpg 1080w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-1600.jpg 1600w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-2000.jpg 2000w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-2600.jpg 2600w, https://moussamamadou.github.io/menu-gsap/images/writer-2-p-3200.jpg 3200w, https://moussamamadou.github.io/menu-gsap/images/writer-2.jpg 3240w" alt="The Wanabe Writing 2" class="nav_bottom_link-img"></div>
-					</div>
+					<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="img/logo (2).PNG"
+							loading="lazy" sizes="100vw" alt="The Wanabe Writing 2" class="nav_bottom_link-img"></div>
+
 				</div>
-			</nav>
-		
+				<div class="nav_bottom_line" data-nav="bottom-line"></div>
+				<div class="nav_bottom_link-wrapper">
+					<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="img/footer.jpg"
+							loading="lazy" sizes="100vw" alt="The Bored Officer 2" class="nav_bottom_link-img"></div>
+					<div class="nav_link-wrapper">
+						<a nav-number="02" href="#about" class="nav_link is-large" data-nav="bottom-link">ABOUT</a>
+					</div>
+					<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="img/footer.jpg"
+							loading="lazy" sizes="100vw" alt="The Bored Officer 1" class="nav_bottom_link-img"></div>
+				</div>
+
+				<div class="nav_bottom_line" data-nav="bottom-line"></div>
+				<div class="nav_bottom_link-wrapper">
+					<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="img/project1.png"
+							loading="lazy" sizes="100vw" alt="The Gang of Suits 1" class="nav_bottom_link-img"></div>
+					<div class="nav_link-wrapper">
+						<a nav-number="03" href="#casestudies" class="nav_link is-large" data-nav="bottom-link">CASE
+							STUDIES</a>
+					</div>
+					<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="img/project4.png"
+							loading="lazy" sizes="100vw" alt="The Gang of Suits 1" class="nav_bottom_link-img"></div>
+				</div>
+				<div class="nav_bottom_line" data-nav="bottom-line"></div>
+				<div class="nav_bottom_link-wrapper">
+					<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="img/frontend.jpg"
+							loading="lazy" sizes="100vw" alt="The Wanabe Writing 2" class="nav_bottom_link-img"></div>
+					<div class="nav_link-wrapper">
+						<a nav-number="04" href="#contact" class="nav_link is-large" data-nav="bottom-link">CONTACT</a>
+					</div>
+					<div class="nav_bottom_link-img-wrapper" data-nav="link-img"><img src="img/frontend.jpg"
+							loading="lazy" sizes="100vw" alt="The Wanabe Writing 2" class="nav_bottom_link-img"></div>
+				</div>
+			</div>
+		</nav>
+
+
+		<section id="home">
+			<!-- Hero content -->
+		</section>
 		<!-- Shader Gradient Background -->
 		<div id="shader-gradient-bg"></div>
-		
-			<section id="hero-section">
-				<div class="hero-content">
-					<div class="hero-scene">
-						<div class="hero-container">
-							<div class="hero-group">
-								<div class="hero-card">
-									<div class="hero-card__img" style="background-image: url(hero-img/fly-fishing-reel-icon-123792-512.png)"></div>
-								</div>
-								<div class="hero-card">
-									<div class="hero-card__img" style="background-image: url(hero-img/phone.png)"></div>
-								</div>
-								<div class="hero-card">
-									<div class="hero-card__img" style="background-image: url(hero-img/brackets.png)"></div>
-								</div>
-								<div class="hero-card">
-									<div class="hero-card__img" style="background-image: url(hero-img/boots)"></div>
-								</div>
-								<div class="hero-card">
-									<div class="hero-card__img" style="background-image: url(hero-img/computer)"></div>
-								</div>
-								<div class="hero-card">
-									<div class="hero-card__img" style="background-image: url(hero-img/fly-fishing-reel-icon-123792-512.png)"></div>
-								</div>
-								<div class="hero-card">
-									<div class="hero-card__img" style="background-image: url(hero-img/phone.png)"></div>
-								</div>
-								<div class="hero-card">
-									<div class="hero-card__img" style="background-image: url(hero-img/brackets.png)"></div>
-								</div>
-							</div>
-						</div>
-					</div>
 
-					<div class="hero-headings">
-						<h1 class="hero-headings__main">Creative</h1>
-						<h1 class="hero-headings__main">Portfolio</h1>
-					</div>
-					
-					<button class="cta-btn">View Portfolio</button>
-				</div>
-			</section>
-
-			<!-- Image Carousel Section -->
-			<section class="carousel-section">
-				<div class="carousel">
-					<div class="carousel__nav">
-						<span id="moveLeft" class="carousel__arrow">
-							<svg class="carousel__icon" width="24" height="24" viewBox="0 0 24 24">
-								<path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"></path>
-							</svg>
-						</span>
-						<span id="moveRight" class="carousel__arrow">
-							<svg class="carousel__icon" width="24" height="24" viewBox="0 0 24 24">
-								<path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"></path>
-							</svg>
-						</span>
-					</div>
-					<div class="carousel-item carousel-item--2">
-						<div class="carousel-item__image"></div>
-						<div class="carousel-item__info">
-							<div class="carousel-item__container">
-								<h2 class="carousel-item__subtitle">Web Designer and Developer</h2>
-								<h1 class="carousel-item__title">McKenna Wilson</h1>
-								<p class="carousel-item__description">Hi, I'm a Web Design and Developer with an emphasis in UX. I have a strong  passion for design and creative problem-solving. I love exploring how thoughtful design and technology can work together to make the world better, one solution at a time. Whether it's building intuitive interfaces or refining user experiences, I enjoy turning challenges into opportunities for innovation.</p>
-								<p style="color: #000;"><strong>Part of ProdUX leadership at UVU</strong></p>
-								<p style="color: #000;"><strong>UX Research Lab Assitant</strong></p>
+		<section id="hero-section">
+			<div class="hero-content">
+				<div class="hero-scene">
+					<div class="hero-container">
+						<div class="hero-group">
+							<div class="hero-card">
+								<div class="hero-card__img"
+									style="background-image: url(hero-img/fly-fishing-reel-icon-123792-512.png)"></div>
 							</div>
-						</div>
-					</div>
-					<div class="carousel-item carousel-item--3">
-						<div class="carousel-item__image"></div>
-						<div class="carousel-item__info">
-							<div class="carousel-item__container">
-								<h2 class="carousel-item__subtitle">UX Design</h2>
-								<h1 class="carousel-item__title">Web Design UX</h1>
-								<p class="carousel-item__description">Creativity has always been important to me, but making sure design is functional and user-friendly is what I love the most. Through experience and practice, I have learned how to proficently wireframe, test, and produce user friendly designs.</p>
+							<div class="hero-card">
+								<div class="hero-card__img" style="background-image: url(hero-img/phone.png)"></div>
 							</div>
-						</div>
-					</div>
-					<div class="carousel-item carousel-item--4">
-						<div class="carousel-item__image"></div>
-						<div class="carousel-item__info">
-							<div class="carousel-item__container">
-								<h2 class="carousel-item__subtitle">Web Development</h2>
-								<h1 class="carousel-item__title">Front End Development</h1>
-								<p class="carousel-item__description">I am fluent in HTML, CSS, JavaScript, and React. I have a strong understanding of the web development process and how to create a user friendly and functional website.</p>
+							<div class="hero-card">
+								<div class="hero-card__img" style="background-image: url(hero-img/brackets.png)"></div>
+							</div>
+							<div class="hero-card">
+								<div class="hero-card__img" style="background-image: url(hero-img/boots)"></div>
+							</div>
+							<div class="hero-card">
+								<div class="hero-card__img" style="background-image: url(hero-img/computer)"></div>
+							</div>
+							<div class="hero-card">
+								<div class="hero-card__img"
+									style="background-image: url(hero-img/fly-fishing-reel-icon-123792-512.png)"></div>
+							</div>
+							<div class="hero-card">
+								<div class="hero-card__img" style="background-image: url(hero-img/phone.png)"></div>
+							</div>
+							<div class="hero-card">
+								<div class="hero-card__img" style="background-image: url(hero-img/brackets.png)"></div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</section>
 
-			<!--------- Osmo [https://osmo.supply/] --------->
-			<section class="cloneable">
-				<div class='console-container'><span id='text'></span><div class='console-underscore' id='console'>&#95;</div></div>
-				<div class="nav-wrap">
-					<nav class="nav-bar">
-						<ul class="nav-list">
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="img/lovable-color.png" loading="eager" alt="Lovable app icon" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Lovable</div>
-								</div>
-							</li>
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="img/cursor" loading="eager" alt="Cursor app icon" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Cursor</div>
-								</div>
-							</li>
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="img/vs.png" loading="eager" alt="Visual Studio Code app icon" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Visual Studio Code</div>
-								</div>
-							</li>
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="img/github.png" loading="eager" alt="Loom app icon" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Github</div>
-								</div>
-							</li>
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="img/framer.webp" loading="eager" alt="Spotify app icon" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Framer</div>
-								</div>
-							</li>
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="https://cdn.prod.website-files.com/6728a3e6f4f4161c235bc519/6728a6bea73fcc6ee568f6f0_webflow.png" loading="eager" alt="Webflow app icon" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Webflow</div>
-								</div>
-							</li>
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="img/spline.webp" loading="eager" alt="" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Spline</div>
-								</div>
-							</li>
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="https://cdn.prod.website-files.com/6728a3e6f4f4161c235bc519/6728a6bdf9d004f8a9cf3b09_adobe-illustrator.png" loading="eager" alt="Adobe Illustrator app icon" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Adobe Illustrator</div>
-								</div>
-							</li>
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="https://cdn.prod.website-files.com/6728a3e6f4f4161c235bc519/6728a6be1de916069b5e1aaa_figma.png" loading="eager" alt="figma app icon" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Figma</div>
-								</div>
-							</li>
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="https://cdn.prod.website-files.com/6728a3e6f4f4161c235bc519/6728a6be1de916069b5e1a86_adobe-photoshop.png" loading="eager" alt="Photoshop app icon" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Photoshop</div>
-								</div>
-							</li>
-							<li class="nav-item">
-								<a href="#" class="nav-item__link"><img src="https://cdn.prod.website-files.com/6728a3e6f4f4161c235bc519/6728a6be051d32942a7aa31e_adobe-premierepro.png" loading="eager" alt="Premiere Pro app icon" class="image"></a>
-								<div class="nav-item__tooltip">
-									<div>Premiere Pro</div>
-								</div>
-							</li>
-						</ul>
-					</nav>
+				<div class="hero-headings">
+					<h1 class="hero-headings__main">Creative</h1>
+					<h1 class="hero-headings__main">Portfolio</h1>
 				</div>
-			</section>
-			<div class="osmo-credits">
-				<p class="osmo-credits__p"><a target="_blank" href="https://www.osmo.supply?utm_source=codepen&utm_medium=pen&utm_campaign=apple-dock-navigation-bar" class="osmo-credits__p-a"></a>
-				</p>
+
+				<a href="#casestudies" class="cta-btn">View Portfolio</a>
+			</div>
+		</section>
+
+		<!-- Image Carousel Section -->
+		<section class="carousel-section">
+			<div class="carousel">
+				<div class="carousel__nav">
+					<span id="moveLeft" class="carousel__arrow">
+						<svg class="carousel__icon" width="24" height="24" viewBox="0 0 24 24">
+							<path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"></path>
+						</svg>
+					</span>
+					<span id="moveRight" class="carousel__arrow">
+						<svg class="carousel__icon" width="24" height="24" viewBox="0 0 24 24">
+							<path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"></path>
+						</svg>
+					</span>
+				</div>
+				<div class="carousel-item carousel-item--2">
+					<div class="carousel-item__image"></div>
+					<div class="carousel-item__info">
+						<div class="carousel-item__container">
+							<h2 class="carousel-item__subtitle">Web Designer and Developer</h2>
+							<h1 class="carousel-item__title">McKenna Wilson</h1>
+							<p class="carousel-item__description">Hi, I'm a Web Design and Developer with an emphasis in
+								UX. I have a strong passion for design and creative problem-solving. I love exploring
+								how thoughtful design and technology can work together to make the world better, one
+								solution at a time. Whether it's building intuitive interfaces or refining user
+								experiences, I enjoy turning challenges into opportunities for innovation.</p>
+							<p style="color: #000;"><strong>Part of ProdUX leadership at UVU</strong></p>
+							<p style="color: #000;"><strong>UX Research Lab Assitant</strong></p>
+						</div>
+					</div>
+				</div>
+				<div class="carousel-item carousel-item--3">
+					<div class="carousel-item__image"></div>
+					<div class="carousel-item__info">
+						<div class="carousel-item__container">
+							<h2 class="carousel-item__subtitle">UX Design</h2>
+							<h1 class="carousel-item__title">Web Design UX</h1>
+							<p class="carousel-item__description">Creativity has always been important to me, but making
+								sure design is functional and user-friendly is what I love the most. Through experience
+								and practice, I have learned how to proficently wireframe, test, and produce user
+								friendly designs.</p>
+						</div>
+					</div>
+				</div>
+				<div class="carousel-item carousel-item--4">
+					<div class="carousel-item__image"></div>
+					<div class="carousel-item__info">
+						<div class="carousel-item__container">
+							<h2 class="carousel-item__subtitle">Web Development</h2>
+							<h1 class="carousel-item__title">Front End Development</h1>
+							<p class="carousel-item__description">I am fluent in HTML, CSS, JavaScript, and React. I
+								have a strong understanding of the web development process and how to create a user
+								friendly and functional website.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!--------- Osmo [https://osmo.supply/] --------->
+		<section class="cloneable">
+			<div class='console-container'><span id='text'></span>
+				<div class='console-underscore' id='console'>&#95;</div>
+			</div>
+			<div class="nav-wrap">
+				<nav class="nav-bar">
+					<ul class="nav-list">
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img src="img/lovable-color.png" loading="eager"
+									alt="Lovable app icon" class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Lovable</div>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img src="img/cursor" loading="eager"
+									alt="Cursor app icon" class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Cursor</div>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img src="img/vs.png" loading="eager"
+									alt="Visual Studio Code app icon" class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Visual Studio Code</div>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img src="img/github.png" loading="eager"
+									alt="Loom app icon" class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Github</div>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img src="img/framer.webp" loading="eager"
+									alt="Spotify app icon" class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Framer</div>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img
+									src="https://cdn.prod.website-files.com/6728a3e6f4f4161c235bc519/6728a6bea73fcc6ee568f6f0_webflow.png"
+									loading="eager" alt="Webflow app icon" class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Webflow</div>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img src="img/spline.webp" loading="eager" alt=""
+									class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Spline</div>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img
+									src="https://cdn.prod.website-files.com/6728a3e6f4f4161c235bc519/6728a6bdf9d004f8a9cf3b09_adobe-illustrator.png"
+									loading="eager" alt="Adobe Illustrator app icon" class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Adobe Illustrator</div>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img
+									src="https://cdn.prod.website-files.com/6728a3e6f4f4161c235bc519/6728a6be1de916069b5e1aaa_figma.png"
+									loading="eager" alt="figma app icon" class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Figma</div>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img
+									src="https://cdn.prod.website-files.com/6728a3e6f4f4161c235bc519/6728a6be1de916069b5e1a86_adobe-photoshop.png"
+									loading="eager" alt="Photoshop app icon" class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Photoshop</div>
+							</div>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-item__link"><img
+									src="https://cdn.prod.website-files.com/6728a3e6f4f4161c235bc519/6728a6be051d32942a7aa31e_adobe-premierepro.png"
+									loading="eager" alt="Premiere Pro app icon" class="image"></a>
+							<div class="nav-item__tooltip">
+								<div>Premiere Pro</div>
+							</div>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</section>
+		<div class="osmo-credits">
+			<p class="osmo-credits__p"><a target="_blank"
+					href="https://www.osmo.supply?utm_source=codepen&utm_medium=pen&utm_campaign=apple-dock-navigation-bar"
+					class="osmo-credits__p-a"></a>
+			</p>
+		</div>
+
+
+
+
+
+		<!-- Zoom Gallery Section -->
+		<div class="zoom-gallery-section">
+			<div class="perspective-gallery">
+				<div class="perspective-gallery-container">
+					<div class="perspective-gallery-wrapper">
+						<div class="perspective-gallery__media-wrapper" data-end-scale="2.5">
+							<div class="perspective-gallery__media perspective-gallery__media__1"
+								style="position: relative;">
+								<aside class="note-wrap note-yellow media-note-left">
+									<p>What problem are we solving?</p>
+								</aside>
+								<img src="img/zoom1.png" alt="" />
+							</div>
+						</div>
+						<div class="perspective-gallery__media-wrapper" data-end-scale="2.5">
+							<div class="perspective-gallery__media perspective-gallery__media__2">
+								<img src="img/zoom2.png" alt="" />
+							</div>
+						</div>
+						<div class="perspective-gallery__media-wrapper" data-end-scale="2.8">
+							<div class="perspective-gallery__media perspective-gallery__media__3">
+								<img src="img/zoom3.png" alt="" />
+							</div>
+						</div>
+						<div class="perspective-gallery__media-wrapper" data-end-scale="2.6">
+							<div class="perspective-gallery__media perspective-gallery__media__4">
+								<div class="zoom-gallery-note">
+									<aside class="note-wrap note-yellow">
+										<p>Design Process</p>
+										<a href="http://youtu.be/vFYaFT0q6Uw" target="_blank"
+											rel="noopener noreferrer">The Mighty Boosh</a>
+									</aside>
+								</div>
+							</div>
+						</div>
+						<div class="perspective-gallery__media-wrapper" data-end-scale="2">
+							<div class="perspective-gallery__media perspective-gallery__media__5">
+								<img src="img/logo (2).PNG" alt="" />
+							</div>
+						</div>
+						<div class="perspective-gallery__media-wrapper" data-end-scale="2.3">
+							<div class="perspective-gallery__media perspective-gallery__media__6">
+								<img src="img/i7.jp" alt="" />
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 
+			<!-- Single sticky note in corner of zoom scroll -->
+			<div class="sticky-notes">
+				<aside class="note-wrap note-peach">
+					<p>What do the users want?</p>
+					<a href="http://youtu.be/vFYaFT0q6Uw" target="_blank" rel="noopener noreferrer"></a>
+				</aside>
+			</div>
 
-
-			
-
-			<!-- Zoom Gallery Section -->
-			<div class="zoom-gallery-section">
-				<div class="perspective-gallery">
-					<div class="perspective-gallery-container">
-						<div class="perspective-gallery-wrapper">
-							<div class="perspective-gallery__media-wrapper" data-end-scale="2.5">
-								<div class="perspective-gallery__media perspective-gallery__media__1" style="position: relative;">
-									<aside class="note-wrap note-yellow media-note-left">
-										<p>What problem are we solving?</p>
-									</aside>
-									<img src="img/zoom1.png" alt="" />
-								</div>
-							</div>
-							<div class="perspective-gallery__media-wrapper" data-end-scale="2.5">
-								<div class="perspective-gallery__media perspective-gallery__media__2">
-									<img src="img/zoom2.png" alt="" />
-								</div>
-							</div>
-							<div class="perspective-gallery__media-wrapper" data-end-scale="2.8">
-								<div class="perspective-gallery__media perspective-gallery__media__3">
-									<img src="img/zoom3.png" alt="" />
-								</div>
-							</div>
-							<div class="perspective-gallery__media-wrapper" data-end-scale="2.6">
-								<div class="perspective-gallery__media perspective-gallery__media__4">
-									<div class="zoom-gallery-note">
-										<aside class="note-wrap note-yellow">
-											<p>Design Process</p>
-											<a href="http://youtu.be/vFYaFT0q6Uw" target="_blank" rel="noopener noreferrer">The Mighty Boosh</a>
-										</aside>
-									</div>
-								</div>
-							</div>
-							<div class="perspective-gallery__media-wrapper" data-end-scale="2">
-								<div class="perspective-gallery__media perspective-gallery__media__5">
-									<img src="img/logo (2).PNG" alt="" />
-								</div>
-							</div>
-							<div class="perspective-gallery__media-wrapper" data-end-scale="2.3">
-								<div class="perspective-gallery__media perspective-gallery__media__6">
-									<img src="img/i7.jp" alt="" />
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- Single sticky note in corner of zoom scroll -->
-				<div class="sticky-notes">
-					<aside class="note-wrap note-peach">
-						<p>What do the users want?</p>
-						<a href="http://youtu.be/vFYaFT0q6Uw" target="_blank" rel="noopener noreferrer"></a>
-					</aside>
-				</div>
-
-				<div id="wrapper">
+			<div id="wrapper">
 				<section id="content">
 					<div class="heading" aria-hidden="true">
 						<div class="text-container">
@@ -615,59 +698,42 @@
 						</div>
 					</div>
 
-						
+
 					<!-- Expanding Panels (under scroll section) -->
 					<section class="expanding-panels-section" aria-label="Expanding gallery">
 						<div class="expanding-panels">
-							<div
-								class="expanding-panels__panel is-active"
+							<div class="expanding-panels__panel is-active"
 								style="background-image: url('img/project1.png')"
-								data-description="Kinship – a UX case study focused on building community and connection."
-							>
+								data-description="Kinship – a UX case study focused on building community and connection.">
 								<h3 class="expanding-panels__title">Kinship</h3>
 							</div>
-							<div
-								class="expanding-panels__panel"
-								style="background-image: url('img/project2.png')"
-								data-description="Maldives – a visual exploration of calm, light, and color."
-							>
+							<div class="expanding-panels__panel" style="background-image: url('img/project2.png')"
+								data-description="Maldives – a visual exploration of calm, light, and color.">
 								<h3 class="expanding-panels__title">Vault</h3>
 							</div>
-							<div
-								class="expanding-panels__panel"
-								style="background-image: url('img/project3.png')"
-								data-description="Cambodia – storytelling through layered, atmospheric imagery."
-							>
+							<div class="expanding-panels__panel" style="background-image: url('img/project3.png')"
+								data-description="Cambodia – storytelling through layered, atmospheric imagery.">
 								<h3 class="expanding-panels__title">Veritas</h3>
 							</div>
-							<div
-								class="expanding-panels__panel"
-								style="background-image: url('img/project4.png')"
-								data-description="Hawaii – motion and contrast inspired by coastal landscapes."
-							>
+							<div class="expanding-panels__panel" style="background-image: url('img/project4.png')"
+								data-description="Hawaii – motion and contrast inspired by coastal landscapes.">
 								<h3 class="expanding-panels__title">Wildhorse Creek Ranch Outfitters</h3>
 							</div>
-							<div
-								class="expanding-panels__panel"
-								style="background-image: url('img/project5.png')"
-								data-description="Bali – warm, immersive scenes inspired by travel and texture."
-							>
+							<div class="expanding-panels__panel" style="background-image: url('img/project5.png')"
+								data-description="Bali – warm, immersive scenes inspired by travel and texture.">
 								<h3 class="expanding-panels__title">Mackinaw Design</h3>
 							</div>
-							<div
-								class="expanding-panels__panel"
-								style="background-image: url('img/project6.png')"
-								data-description="Hawaii – bold framing and depth for an energetic visual."
-							>
+							<div class="expanding-panels__panel" style="background-image: url('img/project6.png')"
+								data-description="Hawaii – bold framing and depth for an energetic visual.">
 								<h3 class="expanding-panels__title">Urban Edge</h3>
 							</div>
 						</div>
 					</section>
 
 
-					
 
-					<section class="case-studies-list">
+
+					<section class="case-studies-list" id="casestudies">
 						<div class="case-studies-list__header">
 							<h2 class="case-studies-list__title">Case Studies</h2>
 						</div>
@@ -676,26 +742,39 @@
 								<div class="case-card__meta">
 									<div class="case-card__label">Kinship</div>
 									<div class="case-card__title">Storytelling for end-of-life legacy</div>
-									
-									<p class="case-card__tagline">Kinship was a design concept I developed to help ease the transition and emotional burden that comes with losing a loved one. As society has shifted away from physical scrapbooks toward digital platforms, I saw an opportunity to create a dedicated space where a person’s life story can be preserved and meaningfully shared. Designing for a subject as sensitive as death was especially instructive, requiring thoughtful consideration, empathy, and intentionality throughout the process.</p>
-									
+
+									<p class="case-card__tagline">Kinship was a design concept I developed to help ease
+										the transition and emotional burden that comes with losing a loved one. As
+										society has shifted away from physical scrapbooks toward digital platforms, I
+										saw an opportunity to create a dedicated space where a person’s life story can
+										be preserved and meaningfully shared. Designing for a subject as sensitive as
+										death was especially instructive, requiring thoughtful consideration, empathy,
+										and intentionality throughout the process.</p>
+
 									<div class="video-wrapper">
 										<video autoplay muted loop playsinline class="case-study-video">
 											<source src="img/Kinship-recording.mp4" type="video/mp4">
 											Your browser does not support the video tag.
 										</video>
 									</div>
-								
+
 									<small>Role: UX Research · Product Design · Prototyping</small>
 								</div>
 							</div>
-							
+
 
 							<div class="case-card js-case-card">
 								<div class="case-card__meta">
 									<div class="case-card__label">Vault</div>
 									<div class="case-card__title">Working with AI for everyday decisions</div>
-									<p class="case-card__tagline">Vault was developed as a personal design challenge in response to the rapid rise of artificial intelligence. I set out to create an interface that increases transparency by allowing users to observe the AI’s reasoning process and engage with it in a more meaningful way. My goal was to make the experience feel more interactive and hands on, empowering users to take an active role in shaping AI-generated outcomes. To support this, I designed a feature that enables users to review the AI’s insights and choose to accept or decline them before finalizing a response.</p>
+									<p class="case-card__tagline">Vault was developed as a personal design challenge in
+										response to the rapid rise of artificial intelligence. I set out to create an
+										interface that increases transparency by allowing users to observe the AI’s
+										reasoning process and engage with it in a more meaningful way. My goal was to
+										make the experience feel more interactive and hands on, empowering users to take
+										an active role in shaping AI-generated outcomes. To support this, I designed a
+										feature that enables users to review the AI’s insights and choose to accept or
+										decline them before finalizing a response.</p>
 									<div class="video-wrapper">
 										<video autoplay muted loop playsinline class="case-study-video">
 											<source src="img/vault-recording.mp4" type="video/mp4">
@@ -709,7 +788,15 @@
 								<div class="case-card__meta">
 									<div class="case-card__label">Veritas</div>
 									<div class="case-card__title">Sustainable Shopping</div>
-									<p class="case-card__tagline">In a marketplace increasingly focused on sustainability, I designed a web app that simplifies the process of making informed purchasing decisions. Veritas, derived from the Latin word for “truth,” reflects the platform’s core mission: to provide transparency around the environmental and ethical impact of consumer products. Through Veritas, users can evaluate how sustainable their purchases truly are. Each product interface features a clear sustainability and ethics score, empowering shoppers with accessible insights that transform the way they approach everyday buying decisions.</p>
+									<p class="case-card__tagline">In a marketplace increasingly focused on
+										sustainability, I designed a web app that simplifies the process of making
+										informed purchasing decisions. Veritas, derived from the Latin word for “truth,”
+										reflects the platform’s core mission: to provide transparency around the
+										environmental and ethical impact of consumer products. Through Veritas, users
+										can evaluate how sustainable their purchases truly are. Each product interface
+										features a clear sustainability and ethics score, empowering shoppers with
+										accessible insights that transform the way they approach everyday buying
+										decisions.</p>
 									<div class="video-wrapper">
 										<video autoplay muted loop playsinline class="case-study-video">
 											<source src="img/veritas-recording.mp4" type="video/mp4">
@@ -723,7 +810,12 @@
 								<div class="case-card__meta">
 									<div class="case-card__label">Mackinaw Design</div>
 									<div class="case-card__title">Innovative Design Solutions</div>
-									<p class="case-card__tagline">Mackinaw Design specializes in integrating thoughtful design with artificial intelligence to create seamless, interactive web experiences. I founded this platform to support my freelance work and have since designed and developed multiple websites for local businesses, helping them strengthen their digital presence through strategic, user-centered solutions.</p>
+									<p class="case-card__tagline">Mackinaw Design specializes in integrating thoughtful
+										design with artificial intelligence to create seamless, interactive web
+										experiences. I founded this platform to support my freelance work and have since
+										designed and developed multiple websites for local businesses, helping them
+										strengthen their digital presence through strategic, user-centered solutions.
+									</p>
 									<div class="video-wrapper">
 										<video autoplay muted loop playsinline class="case-study-video">
 											<source src="img/mackinaw-recording.mp4" type="video/mp4">
@@ -738,7 +830,13 @@
 								<div class="case-card__meta">
 									<div class="case-card__label">Wildhorse Creek</div>
 									<div class="case-card__title">Booking experience for outdoor adventures</div>
-									<p class="case-card__tagline">Wildhorse Creek Ranch Outfitters required a website that would allow prospective clients to easily learn about and book hunting excursions. The primary objective was to create a seamless user experience where visitors could quickly access key information, connect with hunting guides, and explore past excursions through a curated photo gallery. The final design balances functionality with visual storytelling, showcasing the ranch’s expertise while simplifying the booking process./p>
+									<p class="case-card__tagline">Wildhorse Creek Ranch Outfitters required a website
+										that would allow prospective clients to easily learn about and book hunting
+										excursions. The primary objective was to create a seamless user experience where
+										visitors could quickly access key information, connect with hunting guides, and
+										explore past excursions through a curated photo gallery. The final design
+										balances functionality with visual storytelling, showcasing the ranch’s
+										expertise while simplifying the booking process./p>
 									<div class="video-wrapper">
 										<video autoplay muted loop playsinline class="case-study-video">
 											<source src="img/wildhorse.mp4" type="video/mp4">
@@ -749,367 +847,362 @@
 							</div>
 						</div>
 					</section>
-					
 
-
-			
-
-				<!-- Grid Layout Gallery Section -->
-			<section class="gallery-section">
-				<div class="grid-wrap">
-					<div class="grid">
-						<div class="grid__item">
-							<div class="grid__item-bg"></div>
-							<div class="grid__item-wrap">
-								<img class="grid__item-img" src="gallery-img/1 (2).JPG" alt="Some image" />
-							</div>
-							<h3 class="grid__item-title">Tour of my favorite hobbies</h3>
-							<h4 class="grid__item-number"></h4>
-						</div>
-						<div class="grid__item">
-							<div class="grid__item-bg"></div>
-							<div class="grid__item-wrap">
-								<img class="grid__item-img" src="gallery-img/2.jpg" alt="Some image" />
-							</div>
-							<h3 class="grid__item-title">Fly Fishing</h3>
-							<h4 class="grid__item-number"></h4>
-						</div>
-						<div class="grid__item">
-							<div class="grid__item-bg"></div>
-							<div class="grid__item-wrap">
-								<img class="grid__item-img" src="gallery-img/3.jpg" alt="Some image" />
-							</div>
-							<h3 class="grid__item-title">Designing</h3>
-							<h4 class="grid__item-number"></h4>
-						</div>
-						<div class="grid__item">
-							<div class="grid__item-bg"></div>
-							<div class="grid__item-wrap">
-								<img class="grid__item-img" src="gallery-img/7.JPG" alt="Some image" />
-							</div>
-							<h3 class="grid__item-title">The outdoors</h3>
-							<h4 class="grid__item-number"></h4>
-						</div>
-						<div class="grid__item">
-							<div class="grid__item-bg"></div>
-							<div class="grid__item-wrap">
-								<img class="grid__item-img" src="gallery-img/5.jpg" alt="Some image" />
-							</div>
-							<h3 class="grid__item-title">Adventure</h3>
-							<h4 class="grid__item-number"></h4>
-						</div>
-						<div class="grid__item">
-							<div class="grid__item-bg"></div>
-							<div class="grid__item-wrap">
-								<img class="grid__item-img" src="gallery-img/6.jpg" alt="Some image" />
-							</div>
-							<h3 class="grid__item-title">Hiking</h3>
-							<h4 class="grid__item-number"></h4>
-						</div>
-					</div>
-				</div><!-- /grid-wrap -->
-				<div class="content">
-					<div class="content__item">
-						<div class="content__item-intro">
-							<img class="content__item-img" src="gallery-img/1.jpg" alt="Some image" />
-							<h2 class="content__item-title">Tour of my life</h2>
-						</div>
-		
-					</div><!-- /content__item -->
-					<div class="content__item">
-						<div class="content__item-intro">
-							<img class="content__item-img" src="gallery-img/2.jpg" alt="Some image" />
-							<h2 class="content__item-title">One day in Africa</h2>
-						</div>
-				
-					</div><!-- /content__item -->
-					<div class="content__item">
-						<div class="content__item-intro">
-							<img class="content__item-img" src="gallery-img/3.jpg" alt="Some image" />
-							<h2 class="content__item-title">Wrecked and happy</h2>
-						</div>
-					</div><!-- /content__item -->
-					<div class="content__item">
-						<div class="content__item-intro">
-							<img class="content__item-img" src="gallery-img/4.jpg" alt="Some image" />
-							<h2 class="content__item-title">The silent thief</h2>
-						</div>
-					</div><!-- /content__item -->
-					<div class="content__item">
-						<div class="content__item-intro">
-							<img class="content__item-img" src="gallery-img/5.jpg" alt="Some image" />
-							<h2 class="content__item-title">Locked away</h2>
-						</div>
-					</div><!-- /content__item -->
-					<div class="content__item">
-						<div class="content__item-intro">
-							<img class="content__item-img" src="gallery-img/6.jpg" alt="Some image" />
-							<h2 class="content__item-title">Isolation and me</h2>
-						</div>
-					</div><!-- /content__item -->
-					<div class="content__item">
-						<div class="content__item-intro">
-							<img class="content__item-img" src="gallery-img/7.jpg" alt="Some image" />
-							<h2 class="content__item-title">Desert races</h2>
-						</div>
-					</div>
-					<button class="content__close">Close</button>
-					<svg class="content__indicator icon icon--caret"><use xlink:href="#icon-caret"></use></svg>
-				</div>
-			</section>
-
-			<div class="connect-wrapper">
-				<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="blob-svg">
-					<defs>
-						<path id="blobPath" d="M43.1,-68.5C56.2,-58.6,67.5,-47.3,72.3,-33.9C77.2,-20.5,75.5,-4.9,74.2,11.3C72.9,27.6,71.9,44.5,63.8,57.2C55.7,69.8,40.6,78.2,25.5,79.2C10.4,80.1,-4.7,73.6,-20.9,69.6C-37.1,65.5,-54.5,63.9,-66,54.8C-77.5,45.8,-83.2,29.3,-85.7,12.3C-88.3,-4.8,-87.7,-22.3,-79.6,-34.8C-71.5,-47.3,-55.8,-54.9,-41.3,-64.2C-26.7,-73.6,-13.4,-84.7,0.8,-86C15,-87.2,29.9,-78.5,43.1,-68.5Z" transform="translate(100 100)"/>
-						
-						<clipPath id="blobClip">
-							<use href="#blobPath" />
-						</clipPath>
-					</defs>
-			
-					<image href="img/footer.jpg" 
-						   width="200" 
-						   height="200" 
-						   preserveAspectRatio="xMidYMid slice" 
-						   clip-path="url(#blobClip)"/>
-			
-					<text class="text-content" style="font-size: 6px; font-family: 'Inconsolata', monospace; fill: #111321; text-transform: uppercase;">
-						<textPath href="#blobPath" startOffset="0%">
-							❤ MADE WITH LOVE ❤ MADE WITH LOVE ❤ MADE WITH LOVE
-							<animate attributeName="startOffset" from="0%" to="100%" dur="15s" repeatCount="indefinite" />
-						</textPath>
-					</text>
-				</svg>
-			
-				<div class="contact-info">
-					<h2 class="connect-title">Let's Connect</h2>
-					<div class="details">
-						<a href="mailto:hello@mckenna.com" class="contact-link">mckennawilson1824@gmail.com</a>
-						<a href="tel:+1234567890" class="contact-link">(208) 252-1226</a>
-					</div>
-				</div>
-			</div>
-
-
-			<!-- Portfolio Footer -->
-			<footer class="portfolio-footer">
-				<div class="footer-container">
-					<div class="footer-content">
-						<div class="footer-section footer-brand">
-							<h3 class="footer-logo">McKenna Wilson</h3>
-							<p class="footer-tagline">Creative Developer & Designer</p>
+					<!-- Grid Layout Gallery Section -->
+					<section class="gallery-section" id="about">
+						<h1>About Me</h1>
+						<div class="grid-wrap">
+							<div class="grid">
+								<div class="grid__item">
+									<div class="grid__item-bg"></div>
+									<div class="grid__item-wrap">
+										<img class="grid__item-img" src="gallery-img/1.JPG" alt="Some image" />
 									</div>
-
-						<div class="footer-section footer-links">
-							<h4 class="footer-heading">Navigation</h4>
-							<ul class="footer-nav">
-								<li><a href="#home" class="footer-link">Home</a></li>
-								<li><a href="#about" class="footer-link">About</a></li>
-								<li><a href="#portfolio" class="footer-link">Portfolio</a></li>
-								<li><a href="#contact" class="footer-link">Contact</a></li>
-							</ul>
+									<h3 class="grid__item-title">Tour of my favorite hobbies</h3>
+									<h4 class="grid__item-number"></h4>
+								</div>
+								<div class="grid__item">
+									<div class="grid__item-bg"></div>
+									<div class="grid__item-wrap">
+										<img class="grid__item-img" src="gallery-img/2.jpg" alt="Some image" />
 									</div>
+									<h3 class="grid__item-title">Fly Fishing</h3>
+									<h4 class="grid__item-number"></h4>
+								</div>
+								<div class="grid__item">
+									<div class="grid__item-bg"></div>
+									<div class="grid__item-wrap">
+										<img class="grid__item-img" src="gallery-img/3.jpg" alt="Some image" />
+									</div>
+									<h3 class="grid__item-title">Designing</h3>
+									<h4 class="grid__item-number"></h4>
+								</div>
+								<div class="grid__item">
+									<div class="grid__item-bg"></div>
+									<div class="grid__item-wrap">
+										<img class="grid__item-img" src="gallery-img/7.jpg" alt="Some image" />
+									</div>
+									<h3 class="grid__item-title">The outdoors</h3>
+									<h4 class="grid__item-number"></h4>
+								</div>
+								<div class="grid__item">
+									<div class="grid__item-bg"></div>
+									<div class="grid__item-wrap">
+										<img class="grid__item-img" src="gallery-img/5.jpg" alt="Some image" />
+									</div>
+									<h3 class="grid__item-title">Adventure</h3>
+									<h4 class="grid__item-number"></h4>
+								</div>
+								<div class="grid__item">
+									<div class="grid__item-bg"></div>
+									<div class="grid__item-wrap">
+										<img class="grid__item-img" src="gallery-img/6.jpg" alt="Some image" />
+									</div>
+									<h3 class="grid__item-title">Hiking</h3>
+									<h4 class="grid__item-number"></h4>
+								</div>
+							</div>
+						</div><!-- /grid-wrap -->
+						<div class="content">
+							<div class="content__item">
+								<div class="content__item-intro">
+									<img class="content__item-img" src="gallery-img/1.jpg" alt="Some image" />
+									<h2 class="content__item-title">Tour of my life</h2>
+								</div>
+							</div><!-- /content__item -->
+							<div class="content__item">
+								<div class="content__item-intro">
+									<img class="content__item-img" src="gallery-img/2.jpg" alt="Some image" />
+									<h2 class="content__item-title">One day in Africa</h2>
+								</div>
+							</div><!-- /content__item -->
+							<div class="content__item">
+								<div class="content__item-intro">
+									<img class="content__item-img" src="gallery-img/3.jpg" alt="Some image" />
+									<h2 class="content__item-title">Wrecked and happy</h2>
+								</div>
+							</div><!-- /content__item -->
+							<div class="content__item">
+								<div class="content__item-intro">
+									<img class="content__item-img" src="gallery-img/4.jpg" alt="Some image" />
+									<h2 class="content__item-title">The silent thief</h2>
+								</div>
+							</div><!-- /content__item -->
+							<div class="content__item">
+								<div class="content__item-intro">
+									<img class="content__item-img" src="gallery-img/5.jpg" alt="Some image" />
+									<h2 class="content__item-title">Locked away</h2>
+								</div>
+							</div><!-- /content__item -->
+							<div class="content__item">
+								<div class="content__item-intro">
+									<img class="content__item-img" src="gallery-img/6.jpg" alt="Some image" />
+									<h2 class="content__item-title">Isolation and me</h2>
+								</div>
+							</div><!-- /content__item -->
+							<div class="content__item">
+								<div class="content__item-intro">
+									<img class="content__item-img" src="gallery-img/7.jpg" alt="Some image" />
+									<h2 class="content__item-title">Desert races</h2>
+								</div>
+							</div>
+							<button class="content__close">Close</button>
+							<svg class="content__indicator icon icon--caret">
+								<use xlink:href="#icon-caret"></use>
+							</svg>
+						</div>
+					</section>
 
-						<div class="footer-section footer-social">
-							<h4 class="footer-heading">Connect</h4>
-							<ul class="footer-social-links">
-								<li>
-									<a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub">
-										<i class="fab fa-github"></i>
-									</a>
-								</li>
-								<li>
-									<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn">
-										<i class="fab fa-linkedin-in"></i>
-									</a>
-								</li>
-								<li>
-									<a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Twitter">
-										<i class="fab fa-twitter"></i>
-									</a>
-								</li>
-								<li>
-									<a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram">
-										<i class="fab fa-instagram"></i>
-									</a>
-								</li>
-								<li>
-									<a href="mailto:hello@mckennawilson.com" class="footer-social-link" aria-label="Email">
-										<i class="fas fa-envelope"></i>
-									</a>
-								</li>
-							</ul>
+					<div class="connect-wrapper">
+						<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="blob-svg">
+							<defs>
+								<path id="blobPath"
+									d="M43.1,-68.5C56.2,-58.6,67.5,-47.3,72.3,-33.9C77.2,-20.5,75.5,-4.9,74.2,11.3C72.9,27.6,71.9,44.5,63.8,57.2C55.7,69.8,40.6,78.2,25.5,79.2C10.4,80.1,-4.7,73.6,-20.9,69.6C-37.1,65.5,-54.5,63.9,-66,54.8C-77.5,45.8,-83.2,29.3,-85.7,12.3C-88.3,-4.8,-87.7,-22.3,-79.6,-34.8C-71.5,-47.3,-55.8,-54.9,-41.3,-64.2C-26.7,-73.6,-13.4,-84.7,0.8,-86C15,-87.2,29.9,-78.5,43.1,-68.5Z"
+									transform="translate(100 100)" />
+
+								<clipPath id="blobClip">
+									<use href="#blobPath" />
+								</clipPath>
+							</defs>
+
+							<image href="img/footer.jpg" width="200" height="200" preserveAspectRatio="xMidYMid slice"
+								clip-path="url(#blobClip)" />
+
+							<text class="text-content"
+								style="font-size: 6px; font-family: 'Inconsolata', monospace; fill: #111321; text-transform: uppercase;">
+								<textPath href="#blobPath" startOffset="0%">
+									❤ MADE WITH LOVE ❤ MADE WITH LOVE ❤ MADE WITH LOVE
+									<animate attributeName="startOffset" from="0%" to="100%" dur="15s"
+										repeatCount="indefinite" />
+								</textPath>
+							</text>
+						</svg>
+
+						<div class="contact-info" id="contact">
+							<h2 class="connect-title">Let's Connect</h2>
+							<div class="details">
+								<a href="mailto:hello@mckenna.com" class="contact-link">mckennawilson1824@gmail.com</a>
+								<a href="tel:+1234567890" class="contact-link">(208) 252-1226</a>
+							</div>
+						</div>
+				</section>
+
+
+
+				<!-- Portfolio Footer -->
+				<footer class="portfolio-footer">
+					<div class="footer-container">
+						<div class="footer-content">
+							<div class="footer-section footer-brand">
+								<h3 class="footer-logo">McKenna Wilson</h3>
+								<p class="footer-tagline">Creative Developer & Designer</p>
+							</div>
+
+							<div class="footer-section footer-links">
+								<h4 class="footer-heading">Navigation</h4>
+								<ul class="footer-nav">
+									<li><a href="#home" class="footer-link" id="home">Home</a></li>
+									<li><a href="#about" class="footer-link" id="about">About</a></li>
+									<li><a href="#casestudies" class="footer-link" id="casestudies">Case Studies</a>
+									</li>
+									<li><a href="#contact" class="footer-link" id="contact">Contact</a></li>
+								</ul>
+							</div>
+
+							<div class="footer-section footer-social">
+								<h4 class="footer-heading">Connect</h4>
+								<ul class="footer-social-links">
+									<li>
+										<a href="https://github.com/KennaWilson" target="_blank"
+											rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub">
+											<i class="fab fa-github"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.linkedin.com/in/mckenna-wilson-3404402a2" target="_blank"
+											rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn">
+											<i class="fab fa-linkedin-in"></i>
+										</a>
+									</li>
+									<li>
+										<a href="mailto:mckennawilson1824@gmail.com" class="footer-social-link"
+											aria-label="Email">
+											<i class="fas fa-envelope"></i>
+										</a>
+									</li>
+								</ul>
+							</div>
+
+							<div class="footer-section footer-info">
+								<h4 class="footer-heading">Info</h4>
+								<p class="footer-text">Available for freelance projects and collaborations.</p>
+								<p class="footer-text">Let's create something amazing together.</p>
+							</div>
 						</div>
 
-						<div class="footer-section footer-info">
-							<h4 class="footer-heading">Info</h4>
-							<p class="footer-text">Available for freelance projects and collaborations.</p>
-							<p class="footer-text">Let's create something amazing together.</p>
+						<div class="footer-bottom">
+							<p class="footer-copyright">
+								&copy; <span id="current-year"></span> McKenna Wilson. All rights reserved.
+							</p>
+							<p class="footer-credits">
+								Built with passion and creativity
+							</p>
 						</div>
 					</div>
+				</footer>
+	</main>
 
-					<div class="footer-bottom">
-						<p class="footer-copyright">
-							&copy; <span id="current-year"></span> McKenna Wilson. All rights reserved.
-						</p>
-						<p class="footer-credits">
-							Built with passion and creativity
-						</p>
-					</div>
-				</div>
-			</footer>
-		</main>
-		
-		<script src="https://tympanus.net/codrops/adpacks/cda_sponsor.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
-		<script src="./js/loader.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-		<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollSmoother.min.js"></script>
-		<script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
-		<script src="./js/nav-menu.js"></script>
-		<script src="./js/carousel.js"></script>
-		<script src="./js/magnetic-button.js"></script>
-		<script src="./js/cursor-trail.js"></script>
-		<script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
-		<script>
-			// Aggressively prevent and clean up character splitting on content titles
-			(function() {
-				function cleanupContentTitles() {
-					const contentTitles = document.querySelectorAll('.menu-section .content__title');
-					contentTitles.forEach(title => {
-						// Store original text if not already stored
-						if (!title.dataset.originalText) {
-							title.dataset.originalText = title.textContent.trim();
-						}
-						
-						// Remove any .char, .word, .whitespace elements
-						const allSplitElements = title.querySelectorAll('.char, .word, .whitespace');
-						if (allSplitElements.length > 0) {
-							// Restore original text
-							title.textContent = title.dataset.originalText;
-						}
-						
-						// Remove all splitting attributes
-						delete title.dataset.splitting;
-						title.removeAttribute('data-splitting');
-						title.removeAttribute('data-words');
-						title.removeAttribute('data-chars');
-					});
-				}
-				
-				// Run cleanup multiple times to catch all cases
-				setTimeout(cleanupContentTitles, 50);
-				setTimeout(cleanupContentTitles, 200);
-				setTimeout(cleanupContentTitles, 500);
-				document.addEventListener('DOMContentLoaded', cleanupContentTitles);
-				window.addEventListener('load', cleanupContentTitles);
-				
-				// MutationObserver to catch any DOM changes
-				if (typeof MutationObserver !== 'undefined') {
-					const observer = new MutationObserver(function(mutations) {
-						let needsCleanup = false;
-						mutations.forEach(function(mutation) {
-							if (mutation.addedNodes.length > 0) {
-								mutation.addedNodes.forEach(function(node) {
-									if (node.nodeType === 1) {
-										if (node.classList && node.classList.contains('char')) {
-											needsCleanup = true;
-										}
-										if (node.querySelector && node.querySelector('.char')) {
-											needsCleanup = true;
-										}
+	<script src="https://tympanus.net/codrops/adpacks/cda_sponsor.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+	<script src="./js/loader.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollSmoother.min.js"></script>
+	<script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+	<script src="./js/nav-menu.js"></script>
+	<script src="./js/carousel.js"></script>
+	<script src="./js/magnetic-button.js"></script>
+	<script src="./js/cursor-trail.js"></script>
+	<script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+	<script>
+		// Aggressively prevent and clean up character splitting on content titles
+		(function () {
+			function cleanupContentTitles() {
+				const contentTitles = document.querySelectorAll('.menu-section .content__title');
+				contentTitles.forEach(title => {
+					// Store original text if not already stored
+					if (!title.dataset.originalText) {
+						title.dataset.originalText = title.textContent.trim();
+					}
+
+					// Remove any .char, .word, .whitespace elements
+					const allSplitElements = title.querySelectorAll('.char, .word, .whitespace');
+					if (allSplitElements.length > 0) {
+						// Restore original text
+						title.textContent = title.dataset.originalText;
+					}
+
+					// Remove all splitting attributes
+					delete title.dataset.splitting;
+					title.removeAttribute('data-splitting');
+					title.removeAttribute('data-words');
+					title.removeAttribute('data-chars');
+				});
+			}
+
+			// Run cleanup multiple times to catch all cases
+			setTimeout(cleanupContentTitles, 50);
+			setTimeout(cleanupContentTitles, 200);
+			setTimeout(cleanupContentTitles, 500);
+			document.addEventListener('DOMContentLoaded', cleanupContentTitles);
+			window.addEventListener('load', cleanupContentTitles);
+
+			// MutationObserver to catch any DOM changes
+			if (typeof MutationObserver !== 'undefined') {
+				const observer = new MutationObserver(function (mutations) {
+					let needsCleanup = false;
+					mutations.forEach(function (mutation) {
+						if (mutation.addedNodes.length > 0) {
+							mutation.addedNodes.forEach(function (node) {
+								if (node.nodeType === 1) {
+									if (node.classList && node.classList.contains('char')) {
+										needsCleanup = true;
 									}
-								});
-							}
-						});
-						if (needsCleanup) {
-							cleanupContentTitles();
+									if (node.querySelector && node.querySelector('.char')) {
+										needsCleanup = true;
+									}
+								}
+							});
 						}
 					});
-					
-					// Start observing when menu section is available
-					setTimeout(function() {
-						const menuSection = document.querySelector('.menu-section');
-						if (menuSection) {
-							const contentWrap = menuSection.querySelector('.content-wrap');
-							if (contentWrap) {
-								observer.observe(contentWrap, {
-									childList: true,
-									subtree: true,
-									attributes: true,
-									attributeFilter: ['data-splitting', 'class']
-								});
-							}
-						}
-					}, 100);
-				}
-				
-				// Also run cleanup when menu section is interacted with
-				document.addEventListener('click', function(e) {
-					if (e.target.closest('.menu-section')) {
-						setTimeout(cleanupContentTitles, 10);
+					if (needsCleanup) {
+						cleanupContentTitles();
 					}
 				});
-			})();
-		</script>
-		<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-		<script type="module">
-			import SplitType from 'https://esm.sh/split-type@0.3.4';
-			window.SplitType = SplitType;
-		</script>
-		<script src="./js/trail.js"></script>
-		<script type="module" src="./js/index3.js"></script>
-		<script src="./js/hero-animation.js"></script>
-		<script src="./js/grid-layout.js"></script>
-		<script src="./js/music-player.js"></script>
-		<script src="./js/smooth-scroll.js"></script>
-		<script type="module" src="./js/menu-main.js"></script>
-		<script src="./js/shader-gradient.js"></script>
-		<script src="./js/zoom-gallery.js"></script>
-		<script src="./js/console-text.js"></script>
-		<script src="./js/expanding-panels.js"></script>
 
-		<script>
-			// Simple scroll-reveal for case study cards
-			document.addEventListener('DOMContentLoaded', function () {
-				const cards = document.querySelectorAll('.js-case-card');
-				if (!cards.length) return;
-
-				const observer = new IntersectionObserver(
-					(entries) => {
-						entries.forEach((entry) => {
-							if (entry.isIntersecting) {
-								entry.target.classList.add('is-visible');
-								observer.unobserve(entry.target);
-							}
-						});
-					},
-					{
-						threshold: 0.2,
+				// Start observing when menu section is available
+				setTimeout(function () {
+					const menuSection = document.querySelector('.menu-section');
+					if (menuSection) {
+						const contentWrap = menuSection.querySelector('.content-wrap');
+						if (contentWrap) {
+							observer.observe(contentWrap, {
+								childList: true,
+								subtree: true,
+								attributes: true,
+								attributeFilter: ['data-splitting', 'class']
+							});
+						}
 					}
-				);
+				}, 100);
+			}
 
-				cards.forEach((card) => observer.observe(card));
-			});
-		</script>
-
-		<script type="module" src="new-js/script.js"></script>
-		<script src="./js/trail-effects.js"></script>
-		<script src="gallery-js/imagesloaded.pkgd.min.js"></script>
-		<script src="gallery-js/masonry.pkgd.min.js"></script>
-		<script src="gallery-js/charming.min.js"></script>
-		<script src="gallery-js/TweenMax.min.js"></script>
-		<script src="gallery-js/demo.js"></script>
-		<script>
-			// Set current year in footer
-			document.addEventListener('DOMContentLoaded', function() {
-				const yearElement = document.getElementById('current-year');
-				if (yearElement) {
-					yearElement.textContent = new Date().getFullYear();
+			// Also run cleanup when menu section is interacted with
+			document.addEventListener('click', function (e) {
+				if (e.target.closest('.menu-section')) {
+					setTimeout(cleanupContentTitles, 10);
 				}
 			});
-		</script>
-	</body>
+		})();
+	</script>
+	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+	<script type="module">
+		import SplitType from 'https://esm.sh/split-type@0.3.4';
+		window.SplitType = SplitType;
+	</script>
+	<script src="./js/trail.js"></script>
+	<script type="module" src="./js/index3.js"></script>
+	<script src="./js/hero-animation.js"></script>
+	<script src="./js/grid-layout.js"></script>
+	<script src="./js/music-player.js"></script>
+	<script src="./js/smooth-scroll.js"></script>
+	<script type="module" src="./js/menu-main.js"></script>
+	<script src="./js/shader-gradient.js"></script>
+	<script src="./js/zoom-gallery.js"></script>
+	<script src="./js/console-text.js"></script>
+	<script src="./js/expanding-panels.js"></script>
+
+	<script>
+		// Simple scroll-reveal for case study cards
+		document.addEventListener('DOMContentLoaded', function () {
+			const cards = document.querySelectorAll('.js-case-card');
+			if (!cards.length) return;
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add('is-visible');
+							observer.unobserve(entry.target);
+						}
+					});
+				},
+				{
+					threshold: 0.2,
+				}
+			);
+
+			cards.forEach((card) => observer.observe(card));
+		});
+	</script>
+
+	<script type="module" src="new-js/script.js"></script>
+	<script src="./js/trail-effects.js"></script>
+	<script src="gallery-js/imagesloaded.pkgd.min.js"></script>
+	<script src="gallery-js/masonry.pkgd.min.js"></script>
+	<script src="gallery-js/charming.min.js"></script>
+	<script src="gallery-js/TweenMax.min.js"></script>
+	<script src="gallery-js/demo.js"></script>
+	<script>
+		// Set current year in footer
+		document.addEventListener('DOMContentLoaded', function () {
+			const yearElement = document.getElementById('current-year');
+			if (yearElement) {
+				yearElement.textContent = new Date().getFullYear();
+			}
+		});
+	</script>
+	
+</body>
+
 </html>
